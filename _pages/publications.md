@@ -19,7 +19,7 @@ author_profile: true
 
 ### Accepted
 
-1. **J. Liang**, Accurate Error Estimation and Parameter Selection for Ewald Summation with Prolates, *J. Chem. Theory Comput.* (accepted).
+1. **J. Liang**, Accurate Error Estimation and Parameter Selection for Ewald Summation with Prolates, *J. Chem. Theory Comput.* (accepted, Journal's Cover Article).
 {: reversed="reversed" start="30"}
 
 ### 2027
