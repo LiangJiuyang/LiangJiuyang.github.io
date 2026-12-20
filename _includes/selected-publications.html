@@ -41,7 +41,7 @@
       {% for figure in publication.figures %}
       <figure>
         {% if figure.video %}
-        <video class="selected-publications__video" muted playsinline controls controlslist="nodownload" preload="none"
+        <video class="selected-publications__video" muted playsinline {% if figure.loop %}loop {% endif %}controls controlslist="nodownload" preload="none"
           aria-label="{{ figure.caption | escape }}" poster="{{ '/assets/media/' | append: figure.poster | relative_url }}">
           <source src="{{ '/assets/media/' | append: figure.video | relative_url }}" type="video/mp4">
         </video>
