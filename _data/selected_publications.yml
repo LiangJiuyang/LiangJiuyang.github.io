@@ -7,6 +7,15 @@
   figures:
   - image: esp-fig2.png
     caption: 'ESP scaling in LAMMPS: up to 7.7× faster at 106 million atoms'
+- title: Error estimation and parameter selection for ESP
+  summary: I derived RMS force error estimates to guide the choice of FFT grid size and spreading order for a prescribed accuracy.
+  journal: Journal of Chemical Theory and Computation
+  year: 2026
+  doi: https://doi.org/10.1021/acs.jctc.6c01764
+  note: Sole author, Cover Article
+  figures:
+  - image: esp-jctc-cover.png
+    caption: JCTC cover art · Predicted and measured force errors
 - title: Machine-learning interatomic potentials for long-range systems (SOG-Net)
   summary: SOG-Net couples a local potential to a learned sum-of-Gaussians kernel, capturing long-range interactions in molecular
     and condensed-phase systems.

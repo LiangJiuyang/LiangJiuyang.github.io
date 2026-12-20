@@ -30,8 +30,6 @@ I am an Assistant Research Fellow at [Shanghai Jiao Tong University](https://www
 ## Selected publications
 {: #publications}
 
-[*Accurate Error Estimation and Parameter Selection for Ewald Summation with Prolates*](https://doi.org/10.1021/acs.jctc.6c01764) was published online in the *Journal of Chemical Theory and Computation*.
-
 {% include selected-publications.html %}
 
 [Full publication list]({{ '/publications/' | relative_url }}) · [Preprints]({{ '/publications/' | relative_url }}#preprints){: #preprints}
