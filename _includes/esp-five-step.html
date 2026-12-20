@@ -1,6 +1,6 @@
 <div class="litfsi-media" id="esp-five-step">
-  <p class="litfsi-media__title" id="esp-title">Evaluating the Fourier sum in five steps</p>
-  <p class="litfsi-media__description" id="esp-description">The particle–mesh method maps charges to a uniform grid, computes the potential using FFTs, and interpolates it back to the particles.</p>
+  <p class="litfsi-media__title" id="esp-title">How ESP evaluates the Fourier sum in five steps</p>
+  <p class="litfsi-media__description" id="esp-description">ESP uses a prolate window to spread particle charges onto a grid and interpolate the potential back to the particles. In between, it applies an FFT, scales the Fourier modes, and applies an inverse FFT.</p>
   <video controls playsinline muted preload="none" width="1920" height="960" aria-labelledby="esp-title" aria-describedby="esp-description" poster="{{ '/assets/media/esp-five-step.png' | relative_url }}">
     <source src="{{ '/assets/media/esp-five-step.mp4' | relative_url }}" type="video/mp4">
     <a href="{{ '/assets/media/esp-five-step.mp4' | relative_url }}">Download the five-step animation</a>.
