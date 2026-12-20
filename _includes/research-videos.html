@@ -20,8 +20,8 @@
 {% include esp-five-step.html %}
 {% include litfsi-visualization.html %}
 <script>
-  (() => {
-    const videos = Array.from(document.querySelectorAll('.litfsi-media video'));
+  document.addEventListener('DOMContentLoaded', () => {
+    const videos = Array.from(document.querySelectorAll('.litfsi-media video, .selected-publications__video'));
     const application = document.getElementById('litfsi-video');
     const toggle = document.querySelector('.litfsi-media__toggle');
     const started = new Set();
@@ -68,5 +68,5 @@
       observer.observe(video);
       video.addEventListener('ended', startNext);
     }
-  })();
+  });
 </script>

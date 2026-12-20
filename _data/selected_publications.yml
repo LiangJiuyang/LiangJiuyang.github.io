@@ -14,8 +14,11 @@
   doi: https://doi.org/10.1021/acs.jctc.6c01764
   note: Sole author, Cover Article
   figures:
+  - video: esp-bc1.mp4
+    poster: esp-bc1.png
+    caption: Bovine bc₁ simulation
   - image: esp-jctc-cover.png
-    caption: JCTC cover art · Predicted and measured force errors
+    caption: JCTC cover art
 - title: Machine-learning interatomic potentials for long-range systems (SOG-Net)
   summary: SOG-Net couples a local potential to a learned sum-of-Gaussians kernel, capturing long-range interactions in molecular
     and condensed-phase systems.
