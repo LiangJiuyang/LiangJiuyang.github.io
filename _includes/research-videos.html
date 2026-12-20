@@ -60,10 +60,10 @@
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         visible.set(entry.target, entry.intersectionRatio);
-        if (entry.intersectionRatio < 0.25) entry.target.pause();
+        if (entry.intersectionRatio < 0.5) entry.target.pause();
       }
       startNext();
-    }, { threshold: [0.25, 0.6] });
+    }, { threshold: [0.5, 0.6] });
     for (const video of videos) {
       observer.observe(video);
       video.addEventListener('ended', startNext);
