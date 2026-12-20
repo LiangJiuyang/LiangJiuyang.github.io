@@ -1,0 +1,72 @@
+<style>
+  .litfsi-media { margin: 1.35rem 0 1.9rem; }
+  .litfsi-media__title { margin: 0 0 .55rem; font-weight: 700; }
+  .page__content .litfsi-media__description { margin: 0 0 .85rem; font-size: .9em; line-height: 1.5; }
+  .litfsi-media__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .page__content .litfsi-media__grid figure { display: block; width: 100%; min-width: 0; margin: 0; }
+  .litfsi-media__grid img, .litfsi-media video {
+    display: block; width: 100%; height: auto;
+    margin: 0; box-sizing: border-box; object-fit: contain;
+    border: 1px solid #dfe6eb; border-radius: 6px; background: #0b1820;
+  }
+  .litfsi-media__grid img, .litfsi-media__grid video { aspect-ratio: 1180 / 660; }
+  #esp-five-step video { aspect-ratio: 2 / 1; background: #fff; }
+  .litfsi-media__controls { margin: 6px 0 0; font: inherit; font-size: .75rem; }
+  .litfsi-media__toggle { cursor: pointer; font: inherit; }
+  @media (max-width: 640px) {
+    .litfsi-media__grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  }
+</style>
+{% include esp-five-step.html %}
+{% include litfsi-visualization.html %}
+<script>
+  (() => {
+    const videos = Array.from(document.querySelectorAll('.litfsi-media video'));
+    const application = document.getElementById('litfsi-video');
+    const toggle = document.querySelector('.litfsi-media__toggle');
+    const started = new Set();
+    const visible = new Map();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    for (const video of videos) {
+      video.muted = true;
+      video.addEventListener('play', () => {
+        started.add(video);
+        for (const other of videos) {
+          if (other !== video) other.pause();
+        }
+      });
+    }
+
+    const sync = () => {
+      toggle.textContent = application.paused ? (application.ended ? 'Replay' : 'Play') : 'Pause';
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      if (application.paused) application.play().catch(sync);
+      else application.pause();
+    });
+    ['play', 'pause', 'ended'].forEach(event => application.addEventListener(event, sync));
+
+    if (!('IntersectionObserver' in window)) return;
+    const startNext = () => {
+      if (reducedMotion.matches || videos.some(video => !video.paused)) return;
+      const next = videos.find(video => !started.has(video) && visible.get(video) >= 0.6);
+      if (next) {
+        started.add(next);
+        next.play().catch(sync);
+      }
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        visible.set(entry.target, entry.intersectionRatio);
+        if (entry.intersectionRatio < 0.25) entry.target.pause();
+      }
+      startNext();
+    }, { threshold: [0.25, 0.6] });
+    for (const video of videos) {
+      observer.observe(video);
+      video.addEventListener('ended', startNext);
+    }
+  })();
+</script>
