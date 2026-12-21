@@ -20,7 +20,7 @@ author_profile: true
 ### Published online
 {: #accepted}
 
-1. **J. Liang**, [Accurate Error Estimation and Parameter Selection for Ewald Summation with Prolates](https://doi.org/10.1021/acs.jctc.6c01764), *J. Chem. Theory Comput.* (2026), published online December 15. **Cover Article**.
+1. **J. Liang**, [Accurate Error Estimation and Parameter Selection for Ewald Summation with Prolates](https://doi.org/10.1021/acs.jctc.6c01764), *J. Chem. Theory Comput.* (2026), published online December 15. Cover Article.
 {: reversed="reversed" start="30"}
 
 ### 2027
