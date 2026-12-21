@@ -1,7 +1,10 @@
 <div class="litfsi-media" id="sog-net">
   <p class="litfsi-media__title" id="sog-net-title">Learning long-range interactions with <a href="https://doi.org/10.1103/ssp9-7s81">SOG-Net</a></p>
   <p class="litfsi-media__description" id="sog-net-description">How does the binding energy change as two charged molecules move apart? SOG-Net learns a sum of Gaussians in Fourier space to capture interactions beyond the local cutoff.</p>
-  <video id="sog-net-video" muted playsinline loop controls controlslist="nodownload" preload="none" width="2560" height="1280" aria-labelledby="sog-net-title" aria-describedby="sog-net-description" poster="{{ '/assets/media/sog-net.webp' | relative_url }}">
+  <video id="sog-net-video" playsinline loop controls controlslist="nodownload" preload="none" width="2560" height="1280" aria-labelledby="sog-net-title" aria-describedby="sog-net-description" poster="{{ '/assets/media/sog-net.webp' | relative_url }}">
     <source src="{{ '/assets/media/sog-net.mp4' | relative_url }}" type="video/mp4">
   </video>
+  <div class="litfsi-media__controls">
+    <button type="button" id="sog-net-sound" aria-controls="sog-net-video" hidden>Play with sound</button>
+  </div>
 </div>
