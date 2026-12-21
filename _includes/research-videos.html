@@ -13,6 +13,8 @@
   #esp-five-step video, #sog-net video { aspect-ratio: 2 / 1; background: #fff; }
   .litfsi-media__controls { margin: 6px 0 0; font: inherit; font-size: .75rem; }
   .litfsi-media__toggle { cursor: pointer; font: inherit; }
+  #sog-net-sound { color: #1b6687; background: transparent; border: 0; padding: .25rem 0; cursor: pointer; font: inherit; font-weight: 600; }
+  #sog-net-sound:hover, #sog-net-sound:focus-visible { text-decoration: underline; }
   @media (max-width: 640px) {
     .litfsi-media__grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   }
@@ -25,12 +27,14 @@
     const videos = Array.from(document.querySelectorAll('.litfsi-media video, .selected-publications__video'));
     const application = document.getElementById('litfsi-video');
     const toggle = document.querySelector('.litfsi-media__toggle');
+    const sogNet = document.getElementById('sog-net-video');
+    const sound = document.getElementById('sog-net-sound');
     const started = new Set();
     const visible = new Map();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     for (const video of videos) {
-      video.muted = true;
+      if (video !== sogNet) video.muted = true;
       video.addEventListener('play', () => {
         started.add(video);
         for (const other of videos) {
@@ -38,6 +42,16 @@
         }
       });
     }
+
+    const syncSound = () => {
+      sound.hidden = sogNet.paused && !sogNet.muted;
+      sound.textContent = sogNet.muted ? 'Play with sound' : 'Mute';
+    };
+    sound.addEventListener('click', () => {
+      sogNet.muted = !sogNet.muted;
+      if (!sogNet.muted && sogNet.paused) sogNet.play().catch(syncSound);
+    });
+    ['play', 'pause', 'volumechange'].forEach(event => sogNet.addEventListener(event, syncSound));
 
     const sync = () => {
       toggle.textContent = application.paused ? (application.ended ? 'Replay' : 'Play') : 'Pause';
@@ -55,7 +69,15 @@
       const next = videos.find(video => !started.has(video) && visible.get(video) >= 0.6);
       if (next) {
         started.add(next);
-        next.play().catch(sync);
+        next.play().catch(error => {
+          if (next === sogNet && error.name === 'NotAllowedError' && !sogNet.muted) {
+            sogNet.muted = true;
+            if (visible.get(sogNet) >= 0.5 && !reducedMotion.matches) {
+              sogNet.play().catch(syncSound);
+            }
+          }
+          sync();
+        });
       }
     };
     const observer = new IntersectionObserver(entries => {
