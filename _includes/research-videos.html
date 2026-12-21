@@ -17,9 +17,9 @@
     .litfsi-media__grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   }
 </style>
+{% include sog-net.html %}
 {% include esp-five-step.html %}
 {% include litfsi-visualization.html %}
-{% include sog-net.html %}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const videos = Array.from(document.querySelectorAll('.litfsi-media video, .selected-publications__video'));
