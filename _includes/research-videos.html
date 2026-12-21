@@ -10,7 +10,7 @@
     border: 1px solid #dfe6eb; border-radius: 6px; background: #0b1820;
   }
   .litfsi-media__grid img, .litfsi-media__grid video { aspect-ratio: 16 / 9; background: #fafbfd; }
-  #esp-five-step video { aspect-ratio: 2 / 1; background: #fff; }
+  #esp-five-step video, #sog-net video { aspect-ratio: 2 / 1; background: #fff; }
   .litfsi-media__controls { margin: 6px 0 0; font: inherit; font-size: .75rem; }
   .litfsi-media__toggle { cursor: pointer; font: inherit; }
   @media (max-width: 640px) {
@@ -19,6 +19,7 @@
 </style>
 {% include esp-five-step.html %}
 {% include litfsi-visualization.html %}
+{% include sog-net.html %}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const videos = Array.from(document.querySelectorAll('.litfsi-media video, .selected-publications__video'));
