@@ -1660,7 +1660,8 @@ export function mountResearchMap({
           const z = -155 + 31 * j;
           if (abs(z) < 20 || abs(abs(z) - 122) < 25) continue;
           const x = s * 136;
-          partBox(p, black, x, 2.5, z, 10, 5.8, 15);
+          // Recess the dark core behind both silver end caps to avoid coplanar faces.
+          partBox(p, black, x, 2.5, z, 10, 5.8, 14);
           partBox(p, titanium, x, 5.75, z, 9.5, 1.4, 6);
           for (const k of [-1, 1]) partBox(p, chrome, x, 3.2, z + k * 6, 10.3, 7.1, 3);
           for (let l = -1; l < 2; l++) partBox(p, bronze, x - s * 12, 1.1, z + l * 6, 5.8, 2.2, 3.1);
