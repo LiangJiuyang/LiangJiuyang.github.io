@@ -143,12 +143,15 @@ redirect_from:
           {% for figure in paper.figures %}
             {% unless figure.detail_only %}
               {% assign preview_count = preview_count | plus: 1 %}
+              {% assign description = figure.alt | default: figure.caption | escape %}
               {% if figure.video %}
-                {% assign source = figure.poster | prepend: '/assets/media/' %}
+                <video muted playsinline preload="none"{% if figure.loop %} loop{% endif %}
+                  aria-label="{{ description }}"
+                  poster="{{ figure.poster | prepend: '/assets/media/' | relative_url }}"
+                  src="{{ figure.video | prepend: '/assets/media/' | relative_url }}"></video>
               {% else %}
-                {% assign source = figure.image | prepend: '/assets/images/selected/' %}
+                <img loading="lazy" decoding="async" src="{{ figure.image | prepend: '/assets/images/selected/' | relative_url }}" alt="{{ description }}">
               {% endif %}
-              <img loading="lazy" decoding="async" src="{{ source | relative_url }}" alt="{{ figure.alt | default: figure.caption | escape }}">
             {% endunless %}
           {% endfor %}
         {% endcapture %}
@@ -183,7 +186,7 @@ redirect_from:
       <div class="jl-project">
         <h3>ESP</h3>
         <p>Fast electrostatics using Ewald summation with prolates.</p>
-        <div class="jl-esp-links">
+        <div class="jl-pair-links">
           <a class="jl-ext" target="_blank" rel="noopener" href="https://github.com/LiangJiuyang/Ewald-Splitting-with-Prolates">LAMMPS</a>
           <a class="jl-ext" target="_blank" rel="noopener" href="https://github.com/lu1and10/Ewald-Splitting-with-Prolates">GROMACS</a>
           <a class="jl-ext" target="_blank" rel="noopener" href="https://docs.nvidia.com/cuda/cupotential/theory/splitting#cupotentials-prolate-splitting">cuPotential</a>
@@ -198,7 +201,7 @@ redirect_from:
       <div class="jl-project">
         <h3>Random batch Ewald</h3>
         <p>Parallel implementations of stochastic electrostatic summation for molecular dynamics.</p>
-        <div><a class="jl-ext" target="_blank" rel="noopener" href="https://github.com/randbatch-md/lammps-rbe">LAMMPS</a><a class="jl-ext" target="_blank" rel="noopener" href="https://github.com/randbatch-md/gromacs-rbe">GROMACS</a></div>
+        <div class="jl-pair-links"><a class="jl-ext" target="_blank" rel="noopener" href="https://github.com/randbatch-md/lammps-rbe">LAMMPS</a><a class="jl-ext" target="_blank" rel="noopener" href="https://github.com/randbatch-md/gromacs-rbe">GROMACS</a></div>
       </div>
       <div class="jl-project">
         <h3>SOE &amp; SOG</h3>
@@ -226,6 +229,45 @@ redirect_from:
         <a class="jl-ext jl-side-link" target="_blank" rel="noopener" href="/funding-and-recognition/">All funding and awards</a>
       </section>
     </div>
+    <section class="jl-path" id="research-map" aria-labelledby="jl-path-title">
+      <div class="jl-section-head">
+        <h2 id="jl-path-title">From mathematics to molecules</h2>
+        <button class="jl-flow-play" aria-label="Pause research animation" type="button">
+          <svg viewBox="0 0 28 28" fill="currentColor" width="24" height="24" aria-hidden="true">
+            <path class="jl-pause-shape" d="M8.5 7h3.4v14H8.5zm7.6 0h3.4v14h-3.4z"/>
+            <path class="jl-start-shape" d="M10 6.5 22 14l-12 7.5z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="jl-pathway" aria-label="Research overview">
+        <canvas role="img" aria-label="LAMMPS input for a water simulation, two equal peaks showing charge density magnitude above a GPU, and a molecular model above a diagram of long-range forces between opposite charges."></canvas>
+        <svg class="jl-pcb-trace" viewBox="0 0 700 1260" fill="none" aria-hidden="true">
+          <defs>
+            <path id="jl-route-a" d="M260 295H349L413 359V588H507"/>
+            <path id="jl-route-b" d="M430 705H349L291 763V1010H184"/>
+          </defs>
+          <g class="jl-lines">
+            <use href="#jl-route-a" x="-13" y="13"/><use href="#jl-route-a"/><use href="#jl-route-a" x="13" y="-13"/>
+            <use href="#jl-route-b" x="13" y="13"/><use href="#jl-route-b"/><use href="#jl-route-b" x="-13" y="-13"/>
+          </g>
+          <g class="jl-moving">
+            <use href="#jl-route-a"/><use href="#jl-route-b"/>
+          </g>
+        </svg>
+        <a class="jl-station" href="#papers" aria-label="Fast algorithms — selected publications">
+          <span>Fast algorithms</span>
+          <small>Prolate functions and Gaussian sums</small>
+        </a>
+        <a class="jl-station" href="#software" aria-label="HPC and machine learning — research software">
+          <span>HPC &amp; machine learning</span>
+          <small>SOG-Net and ESP on GPUs</small>
+        </a>
+        <a class="jl-station" href="#research" aria-label="Molecular dynamics — research videos">
+          <span>Molecular dynamics</span>
+          <small>Long-range forces</small>
+        </a>
+      </div>
+    </section>
   </main>
   <footer id="contact" aria-label="Contact">
     <svg aria-hidden="true" class="jl-footwave" viewBox="0 0 700 270" preserveAspectRatio="none" fill="none"></svg>

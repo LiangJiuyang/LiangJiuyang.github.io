@@ -122,6 +122,67 @@
       showFilm(i);
     }),
   );
+  let bcHold = reduced.matches;
+  // Keep motion in the paper thumbnail as well as its enlarged view.
+  const clips = new Map();
+  function updateClips() {
+    for (const [clip, info] of clips) {
+      const active = !bcHold && info.inView && !document.hidden;
+      if (active && clip.paused) clip.play().catch(() => info.label());
+      if (!active && !clip.paused) clip.pause();
+    }
+  }
+  const clipObserver = new IntersectionObserver(
+    (entries) => {
+      for (const change of entries) {
+        const info = clips.get(change.target);
+        if (info) info.inView = change.isIntersecting && change.intersectionRatio > 0.01;
+      }
+      updateClips();
+    },
+    { threshold: [0, 0.02, 0.25] },
+  );
+  document.addEventListener("visibilitychange", updateClips);
+  reduced.addEventListener("change", (e) => {
+    if (e.matches) {
+      bcHold = true;
+      updateClips();
+    }
+  });
+  function mountClip(figure, clip, large) {
+    const frame = document.createElement("div"),
+      toggle = document.createElement("button");
+    frame.className = "jl-media" + (large ? " jl-media-wide" : "");
+    figure.replaceWith(frame);
+    frame.append(figure, toggle);
+    toggle.className = "jl-bc-control";
+    toggle.type = "button";
+    const icon = play.querySelector("svg").cloneNode(true);
+    icon.querySelector(".jl-pause-shape").setAttribute("class", "jl-bc-pause");
+    icon.querySelector(".jl-start-shape").setAttribute("class", "jl-bc-start");
+    toggle.append(icon);
+    clip.muted = true;
+    clip.playsInline = true;
+    function label() {
+      toggle.classList.toggle("is-paused", clip.paused);
+      toggle.setAttribute(
+        "aria-label",
+        (clip.paused ? "Play " : "Pause ") + (large ? "enlarged " : "") + "protein simulation",
+      );
+    }
+    const info = { inView: false, label };
+    toggle.addEventListener("click", () => {
+      bcHold = !clip.paused;
+      info.inView = true;
+      updateClips();
+    });
+    clip.addEventListener("play", label);
+    clip.addEventListener("pause", label);
+    label();
+    clips.set(clip, info);
+    clipObserver.observe(clip);
+    return frame;
+  }
   for (const [idx, box] of [...root.querySelectorAll(".jl-art")].entries()) {
     const entry = box.closest("article");
     const thumb = document.createElement("button");
@@ -133,13 +194,17 @@
     enlarged.id = "jl-figure-" + idx;
     thumb.setAttribute("aria-expanded", "false");
     thumb.setAttribute("aria-controls", enlarged.id);
-    const images = [...box.querySelectorAll("img")];
-    const label = images.map((img) => img.alt).join(" · ");
+    const images = [...box.querySelectorAll("img,video")];
+    const label = images.map((img) => img.alt || img.getAttribute("aria-label")).join(" · ");
     thumb.setAttribute("aria-label", "Enlarge figure — " + label);
     enlarged.setAttribute("aria-label", "Close enlarged figure — " + label);
     thumb.append(...images);
     box.replaceWith(thumb);
+    const movie = thumb.querySelector("video");
+    let wide;
+    if (movie) mountClip(thumb, movie, false);
     for (const img of images) {
+      if (img === movie) continue;
       function recover() {
         if (!img.dataset.tried) {
           img.dataset.tried = "yes";
@@ -159,19 +224,31 @@
     function toggleFigure(on) {
       thumb.setAttribute("aria-expanded", String(on));
       thumb.setAttribute("aria-label", (on ? "Close figure — " : "Enlarge figure — ") + label);
-      if (on) {
+      if (on && !enlarged.childElementCount) {
         enlarged.replaceChildren(
           ...images
             .filter((img) => !img.hidden)
             .map((img) => {
               const copy = img.cloneNode();
-              copy.loading = "eager";
+              if (img !== movie) copy.loading = "eager";
               return copy;
             }),
         );
+        if (movie) wide = mountClip(enlarged, enlarged.querySelector("video"), true);
       }
       enlarged.hidden = !on;
-      if (!on) enlarged.replaceChildren();
+      if (wide) {
+        wide.hidden = !on;
+        const large = wide.querySelector("video");
+        const source = on ? movie : large,
+          dest = on ? large : movie;
+        if (source.readyState >= 1 && Number.isFinite(source.currentTime))
+          dest.currentTime = source.currentTime;
+        if (!on) {
+          clips.get(large).inView = false;
+          large.pause();
+        }
+      } else if (!on) enlarged.replaceChildren();
     }
     thumb.addEventListener("click", () => toggleFigure(enlarged.hidden));
     enlarged.addEventListener("click", () => {
@@ -962,4 +1039,39 @@
   indicate();
   resize();
   schedule();
+
+  // Only initialize the research map as it approaches the viewport.
+  const researchMap = get("#research-map");
+  const scriptUrl = new URL(document.currentScript.src);
+  const moduleUrl = new URL("research-map.js", scriptUrl);
+  moduleUrl.search = scriptUrl.search;
+  const nearMap = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      nearMap.disconnect();
+      import(moduleUrl.href)
+        .then(({ mountResearchMap }) =>
+          mountResearchMap({
+            root,
+            showFilm,
+            reduced,
+            glass,
+            glow,
+            prolate,
+            window0,
+            rgb,
+            tint,
+            sat,
+            mix,
+            sq,
+          }),
+        )
+        .catch((error) => {
+          researchMap.hidden = true;
+          console.warn("Research map could not be loaded", error);
+        });
+    },
+    { rootMargin: "1200px" },
+  );
+  nearMap.observe(researchMap);
 })();
