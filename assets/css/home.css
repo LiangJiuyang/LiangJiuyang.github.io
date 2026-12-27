@@ -409,6 +409,13 @@ section {
   background: #fff;
   box-shadow: 0 5px 18px #1229520c;
 }
+#jl-fields .jl-stage.jl-esp-phone {
+  aspect-ratio: 4 / 5;
+}
+#jl-fields .jl-screen picture {
+  display: block;
+  height: 100%;
+}
 #jl-fields .jl-screen,
 #jl-fields .jl-player {
   display: block;

@@ -86,6 +86,11 @@
   const covers = [...root.querySelectorAll(".jl-screen")];
   const films = [...root.querySelectorAll(".jl-film")];
   const player = get(".jl-player");
+  const espCover = get('.jl-screen[data-film="esp"]');
+  const espPhone = espCover.querySelector("source");
+  const phoneLayout = matchMedia(espPhone.media);
+  const muted = { esp: false, other: player.muted };
+  let soundGroup = "other";
   const more = get(".jl-more"),
     extra = get("#jl-paper-more");
   function showMenu(flag) {
@@ -105,6 +110,9 @@
   matchMedia("(max-width:675px)").addEventListener("change", () => showMenu(false));
   // Hero and research map links select a poster without starting playback.
   function showFilm(index, play = false) {
+    const cover = covers[index];
+    const portrait = cover === espCover && phoneLayout.matches;
+    player.parentElement.classList.toggle("jl-esp-phone", portrait);
     covers.forEach((cover, i) => {
       cover.hidden = play || i !== index;
       films[i].setAttribute("aria-pressed", String(i === index));
@@ -114,17 +122,27 @@
       player.pause();
       return;
     }
-    const cover = covers[index];
-    if (player.getAttribute("src") !== cover.dataset.src || player.error) {
+    const src = portrait ? espPhone.dataset.src : cover.dataset.src;
+    if (player.getAttribute("src") !== src || player.error) {
+      // Keep an explicit mute choice on ESP separate from the other two films.
+      muted[soundGroup] = player.muted;
+      soundGroup = cover === espCover ? "esp" : "other";
       player.setAttribute("aria-label", films[index].querySelector(".jl-film-name").textContent);
-      player.poster = cover.querySelector("img").src;
-      player.src = cover.dataset.src;
+      player.poster = portrait ? espPhone.srcset : cover.querySelector("img").src;
+      player.src = src;
+      player.muted = muted[soundGroup];
     }
+    // The taller mobile frame can extend above the screen when selected from the list.
+    if (portrait) player.scrollIntoView({ block: "nearest" });
     // Keep play() in the click handler for mobile browsers. Switching sources can abort it.
     player.play().catch((error) => {
       if (error.name !== "AbortError") console.warn("Video playback failed", error);
     });
   }
+  // A playing video keeps its source and position through a screen rotation.
+  phoneLayout.addEventListener("change", () => {
+    if (!espCover.hidden) player.parentElement.classList.toggle("jl-esp-phone", phoneLayout.matches);
+  });
   const moreLabel = more?.querySelector("span").textContent;
   function listPapers(expanded) {
     more.setAttribute("aria-expanded", String(expanded));
