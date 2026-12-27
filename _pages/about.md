@@ -1,11 +1,8 @@
 ---
-permalink: /
-title: "Jiuyang Liang (梁久阳)"
+permalink: /research/
+title: "Research"
 excerpt: "Computational mathematics, fast algorithms, and machine-learning potentials for long-range systems."
 author_profile: true
-redirect_from:
-  - /about/
-  - /about.html
 ---
 
 I am an Assistant Research Fellow at [Shanghai Jiao Tong University](https://www.sjtu.edu.cn/) and a visiting scholar at the [Center for Computational Mathematics, Flatiron Institute](https://www.simonsfoundation.org/people/jiuyang-liang/), where I work with [Shidong Jiang](https://www.simonsfoundation.org/people/shidong-jiang/) and [Leslie Greengard](https://www.simonsfoundation.org/people/leslie-greengard/). I received my Ph.D. in computational mathematics from Shanghai Jiao Tong University in 2023, advised by [Zhenli Xu](https://math.sjtu.edu.cn/faculty/xuzl/), and my B.S. in mathematics from Zhiyuan College, Shanghai Jiao Tong University, in 2017.
@@ -37,7 +34,7 @@ My research spans applied and computational mathematics as well as scientific ma
 ## Research software
 {: #software}
 
-- **Ewald summation with prolates:** available in [LAMMPS as `kspace_style esp`](https://docs.lammps.org/kspace_style.html) ([development repository](https://github.com/LiangJiuyang/Ewald-Splitting-with-Prolates)). See also the [GROMACS implementation](https://github.com/lu1and10/Ewald-Splitting-with-Prolates). The [OpenMM integration of NVIDIA cuPotential](https://docs.nvidia.com/cuda/cupotential/theory/splitting) uses prolate splitting by default.
+- **Ewald summation with prolates:** available in [LAMMPS as `kspace_style esp`](https://docs.lammps.org/kspace_style.html) ([development repository](https://github.com/LiangJiuyang/Ewald-Splitting-with-Prolates)). See also the [GROMACS implementation](https://github.com/lu1and10/Ewald-Splitting-with-Prolates) and my [OpenMM-ESP repository](https://github.com/LiangJiuyang/OpenMM-ESP). The OpenMM integration of [NVIDIA cuPotential](https://docs.nvidia.com/cuda/cupotential/theory/splitting#cupotentials-prolate-splitting) uses prolate splitting by default.
 - **SOG-Net:** [code and examples](https://github.com/DuktigYajie/SOG-Net) for learning long-range interactions in machine learning interatomic potentials, including Deep-SOG and CACE-SOG.
 - **Automatic slab sizing in LAMMPS:** [`kspace_modify slab auto`](https://docs.lammps.org/kspace_modify.html) selects the slab extension for quasi-2D Ewald and PPPM electrostatics from the force tolerance and box geometry.
 - **Random batch Ewald (RBE):** high-performance parallel implementations for long-range electrostatics in molecular dynamics. [LAMMPS code](https://github.com/randbatch-md/lammps-rbe) · [GROMACS code](https://github.com/randbatch-md/gromacs-rbe)

@@ -8,7 +8,7 @@ author_profile: true
 
 ## Research Grants and Talent Programs
 
-1. 2026, Selected for the Young Top-Notch Talents Program of the National Special Support Program for High-Level Talents.
+1. 2027–2029, Selected for the Young Top-Notch Talents Program of the National Special Support Program for High-Level Talents.
 1. 2025, Selected for the Fourth Youth Talent Support Program of the Chinese Society for Industrial and Applied Mathematics (CSIAM).
 1. 2025–2027, Principal Investigator, Young Scientists Fund, National Natural Science Foundation of China (NSFC).
 1. 2024–2027, Principal Investigator, General Program, China Postdoctoral Science Foundation.

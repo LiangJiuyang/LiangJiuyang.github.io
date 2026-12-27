@@ -1,4 +1,7 @@
 - title: Ewald summation with prolates (ESP)
+  full_title: "Accelerating molecular dynamics simulations using fast Ewald summation with prolates"
+  authors: "J. Liang, L. Lu, A. Barnett, L. Greengard and S. Jiang"
+  short_summary: "Prolate spheroidal wave functions let us use a coarser Fourier grid while maintaining the same force accuracy."
   summary: Prolate spheroidal wave functions let us use coarser Fourier grids at the same force accuracy, reducing the cost
     of long-range electrostatics in large molecular dynamics simulations.
   journal: Nature Communications
@@ -6,8 +9,12 @@
   doi: https://doi.org/10.1038/s41467-026-73232-8
   figures:
   - image: esp-fig2.png
+    alt: "Scaling of long-range electrostatics in LAMMPS"
     caption: 'ESP scaling in LAMMPS: up to 7.7× faster at 106 million atoms'
 - title: Error estimation and parameter selection for ESP
+  full_title: "Accurate error estimation and parameter selection for Ewald summation with prolates"
+  authors: "J. Liang"
+  short_summary: "Estimates of the root-mean-square force error guide the choice of grid size and spreading order for a given accuracy."
   summary: I derived RMS force error estimates to guide the choice of FFT grid size and spreading order for a prescribed accuracy.
   journal: Journal of Chemical Theory and Computation
   year: 2026
@@ -15,12 +22,17 @@
   note: Sole author, Cover Article
   figures:
   - image: esp-jctc-cover.png
+    alt: "Journal of Chemical Theory and Computation cover"
     caption: JCTC cover art
   - video: esp-bc1.mp4
     loop: true
     poster: esp-bc1.png
+    alt: "Bovine bc₁ simulation"
     caption: Bovine bc₁ simulation
 - title: Machine-learning interatomic potentials for long-range systems (SOG-Net)
+  full_title: "Machine-learning interatomic potentials for long-range systems"
+  authors: "Y. Ji, J. Liang and Z. Xu"
+  short_summary: "SOG-Net combines a local potential with a learned sum of Gaussians to capture interactions beyond the local cutoff."
   summary: SOG-Net couples a local potential to a learned sum-of-Gaussians kernel, capturing long-range interactions in molecular
     and condensed-phase systems.
   journal: Physical Review Letters
@@ -28,9 +40,13 @@
   doi: https://doi.org/10.1103/ssp9-7s81
   figures:
   - image: sog-v3.png
+    alt: "Architecture of the SOG-Net model"
     caption: Schematic of the SOG-Net architecture
   note: Editors’ Suggestion
 - title: Spectral electrostatics in quasi-2D systems
+  full_title: "A fast spectral sum-of-Gaussians method for electrostatic summation in quasi-2D systems"
+  authors: "X. Gao, S. Jiang, J. Liang, Z. Xu and Q. Zhou"
+  short_summary: "Combining Fourier methods and polynomial interpolation avoids zero padding along the nonperiodic direction."
   summary: We develop a spectrally accurate sum-of-Gaussians solver for systems that are periodic in two directions and open
     in the third. It combines Fourier methods with polynomial interpolation to evaluate long-range interactions without zero
     padding in the open direction.
@@ -39,11 +55,16 @@
   doi: https://doi.org/10.1007/s00211-025-01518-y
   figures:
   - image: jctc-slab.png
+    detail_only: true
     published_doi: https://doi.org/10.1021/acs.jctc.5c00438
     caption: Quasi-2D slab with dielectric interfaces
   - image: quasi-convergence-5d.png
+    alt: "Convergence of the spectral approximation for quasi-2D systems"
     caption: Long-range error vs. Chebyshev order
 - title: Fast Monte Carlo for periodic Coulomb systems (DMK-MC)
+  full_title: "An O(log N) Monte Carlo method for periodic Coulomb systems"
+  authors: "X. Gao, J. Liang and Q. Zhou"
+  short_summary: "At fixed accuracy, the expected cost of a trial move grows logarithmically with the number of particles."
   summary: Dual-space multilevel kernel splitting brings the expected cost of a trial move down to logarithmic in particle
     count at fixed accuracy.
   journal: SIAM Journal on Scientific Computing
@@ -51,8 +72,12 @@
   doi: https://doi.org/10.1137/26M1841938
   figures:
   - image: dmk-fig2.svg
+    alt: "Trial move and accepted move timings for DMK-MC and FMM"
     caption: 'DMK-MC vs. FMM: trial and accepted-move update times'
 - title: Error analysis of the u-series method
+  full_title: "Error estimate of the u-series method in molecular dynamics simulations"
+  authors: "J. Liang, Z. Xu and Q. Zhou"
+  short_summary: "Energy and force error estimates help select the number of Gaussian terms and the real-space cutoff."
   summary: The u-series underlies electrostatics on D. E. Shaw Research’s Anton 2 and Anton 3 supercomputers. We derive energy
     and force error estimates that guide the choice of Gaussian terms and real-space cutoff for a target accuracy.
   journal: Applied and Computational Harmonic Analysis
@@ -60,4 +85,5 @@
   doi: https://doi.org/10.1016/j.acha.2025.101759
   figures:
   - image: useries-fig4.svg
+    alt: "Theoretical and measured errors for the u-series method"
     caption: 'Theoretical predictions closely match the numerical errors'
