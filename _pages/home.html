@@ -99,19 +99,20 @@ redirect_from:
     <section class="jl-cinema" id="research" aria-labelledby="jl-cinema-title">
       <div class="jl-section-head" id="research-animations">
         <h2 id="jl-cinema-title">Research in motion</h2>
-        <a class="jl-ext jl-side-link" href="/research/#research-animations" target="_blank" rel="noopener">All videos</a>
+        <a class="jl-ext jl-side-link" href="/research/#research-animations">All videos</a>
       </div>
       <div class="jl-gallery">
         <div class="jl-stage" id="jl-films">
-          <a class="jl-screen" data-film="sog" aria-label="Play the SOG-Net animation in a new tab" href="/assets/media/sog-net.mp4" target="_blank" rel="noopener">
+          <button type="button" class="jl-screen" data-film="sog" aria-label="Play the SOG-Net animation" data-src="/assets/media/sog-net.mp4">
             <img width="960" height="480" src="/assets/media/sog-net.webp" alt="How the binding energy of two charged molecules changes with distance">
-          </a>
-          <a class="jl-screen" data-film="esp" aria-label="Play the five-step ESP method in a new tab" href="/assets/media/esp-five-step.mp4" target="_blank" rel="noopener" hidden>
+          </button>
+          <button type="button" class="jl-screen" data-film="esp" aria-label="Play the five-step ESP method" data-src="/assets/media/esp-five-step.mp4" hidden>
             <img width="960" height="480" src="/assets/media/esp-five-step.png" alt="Five steps in the Fourier calculation for ESP">
-          </a>
-          <a class="jl-screen" data-film="litfsi" aria-label="Play the LiTFSI simulation in a new tab" href="/assets/media/litfsi-animation-1080.mp4" target="_blank" rel="noopener" hidden>
+          </button>
+          <button type="button" class="jl-screen" data-film="litfsi" aria-label="Play the LiTFSI simulation" data-src="/assets/media/litfsi-animation-1080.mp4" hidden>
             <img width="960" height="540" src="/assets/media/litfsi-closeup.webp" alt="Lithium ions in a concentrated LiTFSI electrolyte">
-          </a>
+          </button>
+          <video class="jl-player" controls playsinline preload="none" hidden></video>
           <div class="jl-watch" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><path d="M2.5 1.8a.8.8 0 0 1 1.3-.67L15 8.26a.86.86 0 0 1 0 1.48L3.8 16.87a.8.8 0 0 1-1.3-.67z"/></svg></div>
         </div>
         <div class="jl-reel" role="group" aria-label="Choose a research video">

@@ -85,6 +85,7 @@
     menu = get(".jl-menu");
   const covers = [...root.querySelectorAll(".jl-screen")];
   const films = [...root.querySelectorAll(".jl-film")];
+  const player = get(".jl-player");
   const more = get(".jl-more"),
     extra = get("#jl-paper-more");
   function showMenu(flag) {
@@ -102,10 +103,26 @@
     }
   });
   matchMedia("(max-width:675px)").addEventListener("change", () => showMenu(false));
-  function showFilm(index) {
+  // Hero and research map links select a poster without starting playback.
+  function showFilm(index, play = false) {
     covers.forEach((cover, i) => {
-      cover.hidden = i !== index;
+      cover.hidden = play || i !== index;
       films[i].setAttribute("aria-pressed", String(i === index));
+    });
+    player.hidden = !play;
+    if (!play) {
+      player.pause();
+      return;
+    }
+    const cover = covers[index];
+    if (player.getAttribute("src") !== cover.dataset.src || player.error) {
+      player.setAttribute("aria-label", films[index].querySelector(".jl-film-name").textContent);
+      player.poster = cover.querySelector("img").src;
+      player.src = cover.dataset.src;
+    }
+    // Keep play() in the click handler for mobile browsers. Switching sources can abort it.
+    player.play().catch((error) => {
+      if (error.name !== "AbortError") console.warn("Video playback failed", error);
     });
   }
   const moreLabel = more?.querySelector("span").textContent;
@@ -117,11 +134,13 @@
   more?.addEventListener("click", () => {
     listPapers(extra.hidden);
   });
-  films.forEach((b, i) =>
-    b.addEventListener("click", () => {
-      showFilm(i);
-    }),
-  );
+  films.forEach((button, i) => {
+    button.addEventListener("click", () => showFilm(i, true));
+    covers[i].addEventListener("click", () => {
+      showFilm(i, true);
+      player.focus({ preventScroll: true });
+    });
+  });
   let bcHold = reduced.matches;
   // Keep motion in the paper thumbnail as well as its enlarged view.
   const clips = new Map();

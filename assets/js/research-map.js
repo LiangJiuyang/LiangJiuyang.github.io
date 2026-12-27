@@ -469,7 +469,9 @@ export function mountResearchMap({
       const typed = step < 0.29 ? 1 : sat((step - (i === 0 ? 0.29 : 0.51)) / (i === 0 ? 0.155 : 0.13));
       return typed === 1 ? null : edgeX(floor(widths[i + 4] * typed));
     });
-    return { y: 51 + line * 16, caret: masks[line - 4] ?? edgeX(widths[line]), masks };
+    // A continuous 3.6-second pulse, independent of typing and line changes.
+    const caretOpacity = 0.52 + 0.29 * sin((tau * t) / (opts.pace * 3.6));
+    return { y: 51 + line * 16, caret: masks[line - 4] ?? edgeX(widths[line]), masks, caretOpacity };
   }
   const windows = [prolate(4.8), window0, prolate(9.2)];
   function instrumentsLeft() {
@@ -565,7 +567,8 @@ export function mountResearchMap({
     g.fillRect(0, state.y - 8, 274, 16);
     g.fillStyle = "#ffc79c";
     g.fillRect(0, state.y - 8, 2.1, 16);
-    if (sin(t * 7.6) > -0.3) g.fillRect(state.caret, state.y - 6, 1.55, 12);
+    g.fillStyle = `rgba(244,233,204,${state.caretOpacity})`;
+    g.fillRect(state.caret, state.y - 6, 1.55, 12);
     g.restore();
   }
   function instrumentsMiddle() {
@@ -1744,8 +1747,9 @@ export function mountResearchMap({
       row.scale.set(w - 1, (h * 16) / 165, 1);
       const mark = mesh(p, planeGeo, paint(0xecaf76), -w * 0.497, 0, 5.95, false);
       mark.scale.set(2.1, (h * 16) / 165, 1);
-      const caret = mesh(p, planeGeo, paint(0xf4e9cc), 0, 0, 6, false);
+      const caret = mesh(p, planeGeo, paint(0xf4e9cc, { transparent: true, depthWrite: false }), 0, 0, 6, false);
       caret.scale.set(1.6, 12.2, 1);
+      caret.renderOrder = 2;
       const masks = [4, 5].map((i) => {
         const q = mesh(p, planeGeo, paint(0x202638), 0, (0.5 - (51 + i * 16) / 165) * h, 5.58, false);
         return q;
@@ -1754,7 +1758,7 @@ export function mountResearchMap({
         const state = editorState(t);
         row.position.y = mark.position.y = caret.position.y = (0.5 - state.y / 165) * h;
         row.material.opacity = 0.145 + 0.025 * sin(t * 1.29);
-        caret.visible = sin(7.6 * t) > -0.3;
+        caret.material.opacity = state.caretOpacity;
         for (let i = 0; i < 2; i++) {
           const mask = masks[i],
             x = state.masks[i];
