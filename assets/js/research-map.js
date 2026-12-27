@@ -405,6 +405,7 @@ export function mountResearchMap({
     ["kspace_style", "esp", "1.0e-4"],
   ];
   const graphite = "#202638";
+  let cellWidth = 7.225;
   function drawInput(g) {
     g.scale(4, 4);
     g.fillStyle = graphite;
@@ -437,6 +438,7 @@ export function mountResearchMap({
       g.fillStyle = i >= 4 ? "#ffb697" : "#9ad7fa";
       g.fillText(keyword, 24, y);
       g.font = "12px Menlo,monospace";
+      if (i === 0) cellWidth = g.measureText("0").width;
       g.fillStyle = i >= 4 ? "#d9f5c9" : "#f6f3ec";
       g.fillText(argument, 121, y);
       if (value) {
@@ -460,18 +462,40 @@ export function mountResearchMap({
     g.fillRect(0, 0, 274, 165);
   }
   const widths = inputLines.map((line) => line.slice(1).join(" ").length);
-  const edgeX = (len) => 121 + len * 7.225;
+  const edgeX = (len) => 121 + len * cellWidth;
+  // Only the last two arguments are edited. Durations are in seconds.
+  const editStart = time;
+  const key = 0.22, erase = 0.13, lead = 0.55, rest = 0.48;
+  const editSpan = (n, hold) => lead + n * erase + rest + n * key + hold;
+  const firstEdit = editSpan(widths[4], 0.85);
+  const secondEdit = editSpan(widths[5], 2.25);
+  const scanRate = 0.097 * opts.pace;
+  const editCycle = firstEdit + secondEdit + 0.29 / scanRate;
   function editorState(t) {
-    const step = frac(0.097 * t + 0.73);
-    const line =
-      step < 0.077 ? 0 : step < 0.146 ? 1 : step < 0.215 ? 2 : step < 0.29 ? 3 : step < 0.51 ? 4 : 5;
-    const masks = [0, 1].map((i) => {
-      const typed = step < 0.29 ? 1 : sat((step - (i === 0 ? 0.29 : 0.51)) / (i === 0 ? 0.155 : 0.13));
-      return typed === 1 ? null : edgeX(floor(widths[i + 4] * typed));
-    });
+    const phase = ((t - editStart) / opts.pace) % editCycle;
+    const masks = [null, null];
+    let line, edge;
+    if (phase >= firstEdit + secondEdit) {
+      // Keep the original highlight timing for the first four commands.
+      const step = (phase - firstEdit - secondEdit) * scanRate;
+      line = step < 0.077 ? 0 : step < 0.146 ? 1 : step < 0.215 ? 2 : 3;
+      edge = widths[line];
+    } else {
+      line = phase < firstEdit ? 4 : 5;
+      const n = widths[line];
+      const dt = phase - (line === 4 ? 0 : firstEdit) - lead;
+      const count = dt < n * erase
+        ? max(0, n - max(0, dt) / erase)
+        : min(n, max(0, (dt - n * erase - rest) / key));
+      // Ease the text edge and caret together across each character cell.
+      const f = frac(count);
+      const eased = f * f * f * (10 + f * (-15 + 6 * f));
+      edge = floor(count) + mix(f, eased, 0.42);
+      if (edge < n) masks[line - 4] = edgeX(edge);
+    }
     // A continuous 3.6-second pulse, independent of typing and line changes.
     const caretOpacity = 0.52 + 0.29 * sin((tau * t) / (opts.pace * 3.6));
-    return { y: 51 + line * 16, caret: masks[line - 4] ?? edgeX(widths[line]), masks, caretOpacity };
+    return { y: 51 + line * 16, caret: edgeX(edge) + 1.5, masks, caretOpacity };
   }
   const windows = [prolate(4.8), window0, prolate(9.2)];
   function instrumentsLeft() {
@@ -568,7 +592,7 @@ export function mountResearchMap({
     g.fillStyle = "#ffc79c";
     g.fillRect(0, state.y - 8, 2.1, 16);
     g.fillStyle = `rgba(244,233,204,${state.caretOpacity})`;
-    g.fillRect(state.caret, state.y - 6, 1.55, 12);
+    g.fillRect(state.caret - 0.8, state.y - 6.1, 1.6, 12.2);
     g.restore();
   }
   function instrumentsMiddle() {
@@ -1768,7 +1792,7 @@ export function mountResearchMap({
             mask.scale.set(((273 - x) / 274) * w, (15.9 * h) / 165, 1);
           }
         }
-        caret.position.x = ((state.caret + 1.3) / 274 - 0.5) * w;
+        caret.position.x = (state.caret / 274 - 0.5) * w;
       });
     }
     function leftBench(p) {
