@@ -90,8 +90,8 @@
   const espCover = get('.jl-screen[data-film="esp"]');
   const espPhone = espCover.querySelector("source");
   const phoneLayout = matchMedia(espPhone.media);
-  const muted = { esp: false, other: player.muted };
-  let soundGroup = "other";
+  const mutedByFilm = new Map();
+  let loadedFilm;
   const more = get(".jl-more"),
     extra = get("#jl-paper-more");
   function showMenu(flag) {
@@ -125,13 +125,13 @@
     }
     const src = portrait ? espPhone.dataset.src : cover.dataset.src;
     if (player.getAttribute("src") !== src || player.error) {
-      // Keep an explicit mute choice on ESP separate from the other two films.
-      muted[soundGroup] = player.muted;
-      soundGroup = cover === espCover ? "esp" : "other";
+      // All three films share a player, but each remembers its own mute choice.
+      if (loadedFilm) mutedByFilm.set(loadedFilm, player.muted);
+      loadedFilm = cover.dataset.film;
       player.setAttribute("aria-label", films[index].querySelector(".jl-film-name").textContent);
       player.poster = portrait ? espPhone.srcset : cover.querySelector("img").src;
       player.src = src;
-      player.muted = muted[soundGroup];
+      player.muted = mutedByFilm.get(loadedFilm) ?? false;
     }
     // The taller mobile frame can extend above the screen when selected from the list.
     if (portrait) player.scrollIntoView({ block: "nearest" });
