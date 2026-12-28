@@ -84,7 +84,8 @@
   const nav = get("#jl-nav"),
     menu = get(".jl-menu");
   const covers = [...root.querySelectorAll(".jl-screen")];
-  const films = [...root.querySelectorAll(".jl-film")];
+  // Match by film ID so the list can differ from the hero and research map order.
+  const films = covers.map((cover) => get('.jl-film[data-film="' + cover.dataset.film + '"]'));
   const player = get(".jl-player");
   const espCover = get('.jl-screen[data-film="esp"]');
   const espPhone = espCover.querySelector("source");
@@ -139,6 +140,7 @@
       if (error.name !== "AbortError") console.warn("Video playback failed", error);
     });
   }
+  showFilm(covers.indexOf(espCover));
   // A playing video keeps its source and position through a screen rotation.
   phoneLayout.addEventListener("change", () => {
     if (!espCover.hidden) player.parentElement.classList.toggle("jl-esp-phone", phoneLayout.matches);

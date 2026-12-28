@@ -103,10 +103,10 @@ redirect_from:
       </div>
       <div class="jl-gallery">
         <div class="jl-stage" id="jl-films">
-          <button type="button" class="jl-screen" data-film="sog" aria-label="Play the SOG-Net animation" data-src="/assets/media/sog-net.mp4">
+          <button type="button" class="jl-screen" data-film="sog" aria-label="Play the SOG-Net animation" data-src="/assets/media/sog-net.mp4?v=2" hidden>
             <img width="960" height="480" src="/assets/media/sog-net.webp" alt="How the binding energy of two charged molecules changes with distance">
           </button>
-          <button type="button" class="jl-screen" data-film="esp" aria-label="Play the five-step ESP method" data-src="/assets/media/esp-five-step.mp4?v=2" hidden>
+          <button type="button" class="jl-screen" data-film="esp" aria-label="Play the five-step ESP method" data-src="/assets/media/esp-five-step.mp4?v=2">
             <picture>
               <source media="(max-width: 675px)" srcset="/assets/media/esp-five-step-phone.png" data-src="/assets/media/esp-five-step-phone.mp4">
               <img width="960" height="480" src="/assets/media/esp-five-step.png?v=2" alt="Five steps in the Fourier calculation for ESP">
@@ -119,15 +119,15 @@ redirect_from:
           <div class="jl-watch" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><path d="M2.5 1.8a.8.8 0 0 1 1.3-.67L15 8.26a.86.86 0 0 1 0 1.48L3.8 16.87a.8.8 0 0 1-1.3-.67z"/></svg></div>
         </div>
         <div class="jl-reel" role="group" aria-label="Choose a research video">
-          <button class="jl-film" type="button" aria-pressed="true" aria-controls="jl-films">
-            <span class="jl-film-name">Learning with SOG-Net</span>
-            <span class="jl-synopsis">How does the binding energy change as two charged molecules move apart?</span>
-          </button>
-          <button class="jl-film" type="button" aria-pressed="false" aria-controls="jl-films">
+          <button class="jl-film" data-film="esp" type="button" aria-pressed="true" aria-controls="jl-films">
             <span class="jl-film-name">The five steps of ESP</span>
             <span class="jl-synopsis">See how a prolate window transfers charges to a grid and brings the potential back to the particles.</span>
           </button>
-          <button class="jl-film" type="button" aria-pressed="false" aria-controls="jl-films">
+          <button class="jl-film" data-film="sog" type="button" aria-pressed="false" aria-controls="jl-films">
+            <span class="jl-film-name">Learning with SOG-Net</span>
+            <span class="jl-synopsis">How does the binding energy change as two charged molecules move apart?</span>
+          </button>
+          <button class="jl-film" data-film="litfsi" type="button" aria-pressed="false" aria-controls="jl-films">
             <span class="jl-film-name">A million atoms in motion</span>
             <span class="jl-synopsis">Follow lithium ions in a simulation of a LiTFSI electrolyte with 1,011,392 atoms.</span>
           </button>
